@@ -1,0 +1,14 @@
+{
+  "format": "hyper3d-workspace-link",
+  "version": 1,
+  "workspace": {
+    "projectId": "ab2e40df-05ea-460e-b6d0-c727aec8e25e",
+    "threadId": "1cb81956-3417-4463-8ae3-8e25f9740f08",
+    "url": "https://hyper3d.ai/workspace/agent?project=ab2e40df-05ea-460e-b6d0-c727aec8e25e&thread=1cb81956-3417-4463-8ae3-8e25f9740f08"
+  },
+  "repository": {
+    "url": "https://github.com/onegayunicorn/hyper-3d",
+    "branch": "main",
+    "entryPoint": "index.html"
+  }
+}

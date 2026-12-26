@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b0b12">
+  <title>Afterglow — Character Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.js","three/addons/":"./vendor/"}}</script>
+</head>
+<body>
+  <svg id="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="undo" viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10a6 6 0 0 1 6 6v2"/></symbol>
+    <symbol id="redo" viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m5-6H10a6 6 0 0 0-6 6v2"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M3 6h2c7 0 6 12 13 12h3m-3-3 3 3-3 3M3 18h2c2 0 3.6-1.2 5-3.4M14 9c1.5-2.5 2.4-3 4-3h3m-3-3 3 3-3 3"/></symbol>
+    <symbol id="save" viewBox="0 0 24 24"><path d="M5 3h12l4 4v13a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5q0-2 2-2ZM7 3v6h9V3M7 21v-7h10v7"/></symbol>
+    <symbol id="folder" viewBox="0 0 24 24"><path d="M2 18V5a1 1 0 0 1 1-1h6l3 3h8v4M2 19l3-8h17l-3 8H2Z"/></symbol>
+    <symbol id="body" viewBox="0 0 24 24"><circle cx="12" cy="4" r="2.4"/><path d="M10.2 7.4 7.6 8.5l-2.4 6M13.8 7.4l2.6 1.1 2.4 6M9 10.5l.6 4L8.3 22M15 10.5l-.6 4 1.3 7.5M12 15.8v5.7"/></symbol>
+    <symbol id="face" viewBox="0 0 24 24"><path d="M4 10Q3 2 12 2t8 8l-1 5c-1 3-5 7-7 7s-6-4-7-7ZM7 10.5l2 .3m6 0 2-.3M10 16q2 1.5 4 0"/></symbol>
+    <symbol id="hair" viewBox="0 0 24 24"><path d="M7.5 20Q3 20 2 18c3-3-2-15 10-16 11 0 7 13 10 16q-1.5 2-5.5 2M13 5q-1 5-6.8 6.5Q6 16 9.5 18M12 8q2 3 5.6 3.5 0 4-3 6.5"/></symbol>
+    <symbol id="outfit" viewBox="0 0 24 24"><path d="m8 3-6 4 3 5 2-1v10h10V11l2 1 3-5-6-4a4 4 0 0 1-8 0Z"/></symbol>
+    <symbol id="jewel" viewBox="0 0 24 24"><path d="M2 9l4-5h12l4 5-10 12ZM2 9h20M10 4 8 9l4 12 4-12-2-5"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 10a8.5 8.5 0 1 1 1 7M4 4v6h6"/></symbol>
+    <symbol id="minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="fit" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="orbit" viewBox="0 0 24 24"><path d="M7 17c-7-1-7-9 5-9 13 0 13 10 0 10m3-3-3 3 3 3"/><path d="M12 5v7"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  </svg>
+  <header>
+    <div class="brand">
+      <svg width="44" height="38" viewBox="0 0 48 40" aria-hidden="true"><defs><linearGradient id="logo" x1="10%" y1="95%" x2="95%" y2="40%"><stop stop-color="#5cecf5"/><stop offset="1" stop-color="#b881ff"/></linearGradient></defs><path fill="url(#logo)" d="M1 35 23 3h5l6 20h-7l-3-11L9 35Zm12 0 5-7 26-4-6 7H21l-3 4Zm17-2 7-1 1 3h-7Z"/></svg>
+      AFTERGLOW
+    </div>
+    <div class="subtitle">Character Studio</div>
+    <div class="actions">
+      <button id="back" title="Undo" aria-label="Undo" disabled><svg><use href="#undo"/></svg></button>
+      <button id="forward" title="Redo" aria-label="Redo" disabled><svg><use href="#redo"/></svg></button>
+      <i></i>
+      <button id="random" class="outlined" title="Randomize character" aria-label="Randomize character"><svg><use href="#shuffle"/></svg><span>Randomize</span></button>
+      <button id="load" title="Load saved look" aria-label="Load saved look" hidden><svg><use href="#folder"/></svg></button>
+      <button id="saveLook" class="primary" aria-label="Save look on this device" title="Save look on this device"><svg><use href="#save"/></svg><span>Save<span class="long"> look</span></span></button>
+    </div>
+  </header>
+  <main>
+    <section id="stage" aria-label="Preview"><div class="vignette"></div></section>
+    <div id="frame">
+      <div id="status" role="status">Preparing studio…</div>
+      <div class="camera">
+        <div class="hint"><svg><use href="#orbit"/></svg>Drag to rotate</div>
+        <button id="out" title="Zoom out" aria-label="Zoom out"><svg><use href="#minus"/></svg></button>
+        <button id="in" title="Zoom in" aria-label="Zoom in"><svg><use href="#plus"/></svg></button>
+        <i></i><button id="home" title="Reset view" aria-label="Reset view"><svg><use href="#fit"/></svg></button>
+      </div>
+    </div>
+    <nav aria-label="Customize"></nav>
+    <aside>
+      <div class="heading"><h1>Body</h1><button id="resetSection"><svg><use href="#reset"/></svg>Reset</button></div>
+      <div id="controls"></div>
+    </aside>
+    <div id="notice" role="status" hidden><span></span><button hidden>Retry</button></div>
+  </main>
+  <script src="./artifact-runtime/sdk.js"></script>
+  <script type="module">
+    import('./app.js').catch(error=>{
+      console.error(error);
+      const status=document.getElementById('status');
+      status.hidden=false;status.textContent='Studio unavailable. Check WebGL support and reload the page.';
+    });
+  </script>
+</body>
+</html>
